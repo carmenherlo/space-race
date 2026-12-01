@@ -8,6 +8,12 @@ Dos tableros: **Space Race** (28 casillas) y **Space Race Expanded** (68 casilla
 Modos: **Carrera** (dado y casillas especiales) y **Sabelotodo** (una pregunta de tu nivel;
 si aciertas, tiras el dado y cuentan las casillas especiales). Una voz lee las cartas en voz alta.
 
+![El menú: elige tablero](docs/screenshots/menu.webp)
+
+| Una partida en marcha | Una casilla especial |
+|---|---|
+| ![El tablero largo con cuatro fichas](docs/screenshots/partida.webp) | ![Carta de casilla: ¡Propulsores a tope!](docs/screenshots/carta.webp) |
+
 ## Ponerlo en marcha (Docker)
 
 ```bash
@@ -61,7 +67,7 @@ Para tener voz en desarrollo, el modelo de Piper va en `data/voices/`
 | `content/games/<juego>/` | Cada juego, todos con la misma forma: `game.yaml` (lo que lee el juego), `rules.md` (sus normas), `board.webp` (el tablero) y `lights/` (lo que se ilumina) | Sí |
 | `content/avatars/` | Los avatares (irasutoya), sus colores (`colors.yaml`) y nombres por defecto (`names.yaml`) | Sí |
 | `content/questions/` | Los bancos de preguntas que usan los juegos (`general.yaml`; se leen en la página "Preguntas" del menú) | Sí |
-| `docs/` | Cómo se escribe un juego (`game-yaml.md`) · el mando de la tele (`mando-tv.md`) | Sí |
+| `docs/` | Cómo se escribe un juego (`game-yaml.md`) · el mando de la tele (`mando-tv.md`) · `screenshots/` (las capturas de este README) | Sí |
 | `scripts/` | `convert_avatars.py`: prepara un avatar nuevo (600 px, WebP) | Sí |
 | `tests/` | Las pruebas automáticas (`python -m pytest`) | Sí |
 | `data/profiles.yaml` | Los perfiles: el nombre y el nivel de cada avatar (los escribe el juego) | **No** |
