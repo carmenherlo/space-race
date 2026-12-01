@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Development server: the app run from your files on this computer, with the
-# missionboard conda environment active. Code changes (CSS, JS, Python) show up on reload.
+# Development server: the app run from your files on this computer, with the project's
+# .venv (uv). Code changes (CSS, JS, Python) show up on reload.
 #
 # Usage: bash dev.sh   → http://localhost:8101/
 #   the games from content/, your avatars and voice from data/
@@ -19,6 +19,11 @@ case "${1:-}" in
     ;;
 esac
 
+if [ ! -x .venv/bin/uvicorn ]; then
+  echo "No .venv: uv venv && uv pip install -r requirements.txt -r requirements-dev.txt" >&2
+  exit 1
+fi
+
 port=8101
 # Local secrets, such as SPACE_RACE_DEV_PASSWORD (the "Desarrollo" area): .env, not in git.
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
@@ -31,4 +36,4 @@ export SPACE_RACE_VOICE_MODEL=data/voices/es_ES-sharvard-medium.onnx  # optional
 lan_ip=$(hostname -I 2>/dev/null | awk '{print $1}')
 echo "Open http://localhost:$port/ (from a tablet: http://${lan_ip:-<this computer>}:$port/)"
 # 0.0.0.0: reachable from the home network, not only from this computer.
-exec uvicorn app.main:app --reload --host 0.0.0.0 --port "$port"
+exec .venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port "$port"

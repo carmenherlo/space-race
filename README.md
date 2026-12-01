@@ -34,9 +34,11 @@ la imagen). Cómo se escribe un juego: [docs/game-yaml.md](docs/game-yaml.md).
 
 ## Desarrollo
 
-Con el entorno de conda `missionboard` activo:
+Con el entorno `.venv` del proyecto (uv):
 
 ```bash
+uv venv && uv pip install -r requirements.txt -r requirements-dev.txt   # una vez
+source .venv/bin/activate
 bash dev.sh            # → http://localhost:8101
 python -m pytest
 ```
