@@ -14,9 +14,9 @@ si aciertas, tiras el dado y cuentan las casillas especiales). Una voz lee las c
 docker compose up -d --build         # → http://localhost:8100
 ```
 
-Los juegos y las preguntas ya vienen con la app. Solo falta lo tuyo:
+Los juegos, las preguntas y los avatares ya vienen con la app.
 
-- **Avatares:** vienen con la app, en `content/avatars/` (dibujos de
+- **Avatares:** en `content/avatars/`, en `content/avatars/` (dibujos de
   [irasutoya](https://www.irasutoya.com/), ver [créditos](content/avatars/README.md)). Para
   añadir uno: `python scripts/convert_avatars.py <imagen>` (lo copia a 600 px en WebP). Su
   color, opcional, en `content/avatars/colors.yaml`, y su nombre por defecto en `names.yaml`:
@@ -26,8 +26,15 @@ Los juegos y las preguntas ya vienen con la app. Solo falta lo tuyo:
   Un avatar sin perfil sale con ese nombre (y nivel 🐣); lo que se cambie en la página
   Perfiles queda guardado en `data/profiles.yaml` y manda sobre esto.
 
-Tras cambiar un `game.yaml` o las preguntas: `docker compose up -d --build` (van dentro de
-la imagen). Cómo se escribe un juego: [docs/game-yaml.md](docs/game-yaml.md).
+- **Zona "🛠️ Desarrollo"** (las páginas de pruebas, abajo en el menú): pide una contraseña.
+  Se pone en un archivo `.env` (no va a git; plantilla en `.env.example`):
+  ```
+  SPACE_RACE_DEV_PASSWORD=tu-contraseña
+  ```
+  Sin contraseña, la zona queda cerrada para todos.
+
+Tras cambiar un `game.yaml`, las preguntas o los avatares: `docker compose up -d --build`
+(van dentro de la imagen). Cómo se escribe un juego: [docs/game-yaml.md](docs/game-yaml.md).
 
 ## Desarrollo
 
@@ -38,6 +45,7 @@ uv venv && uv pip install -r requirements.txt -r requirements-dev.txt   # una ve
 source .venv/bin/activate
 bash dev.sh            # → http://localhost:8101
 python -m pytest
+node --test "tests/js/*.test.mjs"
 ```
 
 Para tener voz en desarrollo, el modelo de Piper va en `data/voices/`
@@ -48,14 +56,16 @@ Para tener voz en desarrollo, el modelo de Piper va en `data/voices/`
 | Carpeta | Qué hay | ¿En git? |
 |---|---|---|
 | `app/` | El servidor (Python): `main.py` las rutas · `game.py` lee y comprueba los `game.yaml` · `avatars.py` · `profiles.py` los perfiles · `voice.py` la voz | Sí |
-| `app/static/` | La web: `games.html` (menú) · `profiles.html` (perfiles) · `game.html` + `js/game.js` y `js/game/` (el juego, un módulo por parte) · `css/` | Sí |
+| `app/static/` | La web: `games.html` (menú) · `profiles.html` (perfiles) · `game.html` + `js/game.js` y `js/game/` (el juego, un módulo por parte) · `css/` · `pruebas/` (zona Desarrollo) | Sí |
 | `content/games/` | `general-rules.md` (las normas comunes a todos los tableros) y `square-types.yaml` (los tipos de casilla especial) | Sí |
 | `content/games/<juego>/` | Cada juego, todos con la misma forma: `game.yaml` (lo que lee el juego), `rules.md` (sus normas), `board.webp` (el tablero) y `lights/` (lo que se ilumina) | Sí |
 | `content/avatars/` | Los avatares (irasutoya), sus colores (`colors.yaml`) y nombres por defecto (`names.yaml`) | Sí |
 | `content/questions/` | Los bancos de preguntas que usan los juegos (`general.yaml`; se leen en la página "Preguntas" del menú) | Sí |
 | `docs/` | Cómo se escribe un juego (`game-yaml.md`) · el mando de la tele (`mando-tv.md`) | Sí |
+| `scripts/` | `convert_avatars.py`: prepara un avatar nuevo (600 px, WebP) | Sí |
 | `tests/` | Las pruebas automáticas (`python -m pytest`) | Sí |
 | `data/profiles.yaml` | Los perfiles: el nombre y el nivel de cada avatar (los escribe el juego) | **No** |
+| `.env` | La contraseña de la zona Desarrollo | **No** |
 | `data/voices/` | El modelo de voz, para desarrollo (Docker lo trae solo) | **No** |
 | `data/personal/` | Tus notas: la app no lo lee | **No** |
 
