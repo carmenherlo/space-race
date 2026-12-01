@@ -9,8 +9,8 @@ that opens the game, and written by the game itself (api/profiles in app/main.py
 
 An avatar without a profile takes its name, if it has one, from the avatars folder:
 
-    data/avatars/names.yaml
-      oso.png: "Keko"
+    content/avatars/names.yaml
+      oso.webp: "Keko"
 """
 
 import logging

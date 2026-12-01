@@ -16,18 +16,15 @@ docker compose up -d --build         # → http://localhost:8100
 
 Los juegos y las preguntas ya vienen con la app. Solo falta lo tuyo:
 
-- **Avatares:** pon los dibujos o fotos (png, webp, jpg…) en `data/avatars/`. Las subcarpetas
-  nunca se muestran ni se sirven. El color de cada uno, opcional, en `data/avatars/colors.yaml`:
+- **Avatares:** vienen con la app, en `content/avatars/` (dibujos de
+  [irasutoya](https://www.irasutoya.com/), ver [créditos](content/avatars/README.md)). Para
+  añadir uno: `python scripts/convert_avatars.py <imagen>` (lo copia a 600 px en WebP). Su
+  color, opcional, en `content/avatars/colors.yaml`, y su nombre por defecto en `names.yaml`:
   ```yaml
-  pollito.png: "#ffd60a"
-  delfin.png: "#1e90ff"
+  pollito.webp: "#ffd60a"
   ```
-- **Nombres por defecto:** opcional, en `data/avatars/names.yaml`. Un avatar sin perfil sale
-  con ese nombre (y nivel 🐣); lo que se cambie en la página Perfiles queda guardado en
-  `data/profiles.yaml` y manda sobre esto:
-  ```yaml
-  pollito.png: "Pipi"
-  ```
+  Un avatar sin perfil sale con ese nombre (y nivel 🐣); lo que se cambie en la página
+  Perfiles queda guardado en `data/profiles.yaml` y manda sobre esto.
 
 Tras cambiar un `game.yaml` o las preguntas: `docker compose up -d --build` (van dentro de
 la imagen). Cómo se escribe un juego: [docs/game-yaml.md](docs/game-yaml.md).
@@ -54,10 +51,10 @@ Para tener voz en desarrollo, el modelo de Piper va en `data/voices/`
 | `app/static/` | La web: `games.html` (menú) · `profiles.html` (perfiles) · `game.html` + `js/game.js` y `js/game/` (el juego, un módulo por parte) · `css/` | Sí |
 | `content/games/` | `general-rules.md` (las normas comunes a todos los tableros) y `square-types.yaml` (los tipos de casilla especial) | Sí |
 | `content/games/<juego>/` | Cada juego, todos con la misma forma: `game.yaml` (lo que lee el juego), `rules.md` (sus normas), `board.webp` (el tablero) y `lights/` (lo que se ilumina) | Sí |
+| `content/avatars/` | Los avatares (irasutoya), sus colores (`colors.yaml`) y nombres por defecto (`names.yaml`) | Sí |
 | `content/questions/` | Los bancos de preguntas que usan los juegos (`general.yaml`; se leen en la página "Preguntas" del menú) | Sí |
 | `docs/` | Cómo se escribe un juego (`game-yaml.md`) · el mando de la tele (`mando-tv.md`) | Sí |
 | `tests/` | Las pruebas automáticas (`python -m pytest`) | Sí |
-| `data/avatars/` | Tus avatares y sus colores | **No** |
 | `data/profiles.yaml` | Los perfiles: el nombre y el nivel de cada avatar (los escribe el juego) | **No** |
 | `data/voices/` | El modelo de voz, para desarrollo (Docker lo trae solo) | **No** |
 | `data/personal/` | Tus notas: la app no lo lee | **No** |

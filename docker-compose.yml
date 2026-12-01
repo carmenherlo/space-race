@@ -1,5 +1,5 @@
 # Run: docker compose up -d --build  →  http://localhost:8100
-# data/ holds your avatars (data/avatars/); the games come with the image (content/).
+# data/ holds the profiles (data/profiles.yaml); the games and avatars come with the image (content/).
 services:
   space-race:
     build: .

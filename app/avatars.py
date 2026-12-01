@@ -1,8 +1,8 @@
 """The avatars players choose from: the pictures in the avatars folder, each with its colour.
 
-    data/avatars/
-      pollito.png        one picture each (any names); subfolders are ignored
-      colors.yaml        optional: each picture's colour, e.g.  pollito.png: "#ffd60a"
+    content/avatars/
+      pollito.webp       one picture each (any names); subfolders are ignored
+      colors.yaml        optional: each picture's colour, e.g.  pollito.webp: "#ffd60a"
                          (its order is the order of the avatars in the menu)
 
 The colour is the player's: the ring of their avatar, their token, their glow on their

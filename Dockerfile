@@ -3,7 +3,6 @@ FROM python:3.12-slim
 # No .pyc files in the image; logs are written immediately.
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    SPACE_RACE_AVATARS=/data/avatars \
     SPACE_RACE_PROFILES=/data/profiles.yaml \
     SPACE_RACE_CACHE=/data/cache
 

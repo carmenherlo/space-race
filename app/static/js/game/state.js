@@ -18,7 +18,7 @@ export const pack = {
   maxStars: Infinity, // wildcard stars a player can keep at once
   voice: false, // a voice reads the cards aloud (see speak)
   questions: [], // the questions (mode "Sabelotodo"): { emoji, text, answer, wrong, note, level, topic }
-  avatars: [], // the pictures players choose from: { id, url, color } (data/avatars)
+  avatars: [], // the pictures players choose from: { id, url, color } (content/avatars)
 };
 
 export const game = {

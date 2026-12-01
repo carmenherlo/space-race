@@ -29,7 +29,7 @@ const dom = elementsOf({
 // A setup remembered from before levels were saved (it had 4 others): each old level, as one of these.
 const OLD_LEVELS = { very_easy: "easy", easy: "medium", medium: "medium", hard: "hard" };
 const MAX_PLAYERS = 6;
-// Each seat's colour, for an avatar without its own (data/avatars/colors.yaml): the ring
+// Each seat's colour, for an avatar without its own (content/avatars/colors.yaml): the ring
 // of their avatar, their token, their glow and their turn.
 const PLAYER_COLORS = ["#c3a6ff", "#8fd3c7", "#ffb4a2", "#ffe08a", "#9cc7ff", "#f5a3d0"];
 // The setup, remembered on this device for the next game (see saveSetup).
@@ -151,7 +151,7 @@ function renderLevel(button, person) {
   button.setAttribute("aria-label", `Preguntas de nivel ${LEVEL_NAMES[person.level]} para ${person.name}`);
 }
 
-// Profiles belong to the avatars (data/avatars): the numbered circles have none.
+// Profiles belong to the avatars (content/avatars): the numbered circles have none.
 function hasProfiles() {
   return pack.avatars.length > 0;
 }

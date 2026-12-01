@@ -1,8 +1,8 @@
 """Runtime settings (read from environment variables) and the value types the game packs use.
 
 Two places, both overridable:
-- content/ (in the repo): the games and their question banks, the same for everyone.
-- /data (outside the repo, a Docker volume): what is local to one home, the avatars, the
+- content/ (in the repo): the games, their question banks and the avatars, the same for everyone.
+- /data (outside the repo, a Docker volume): what is local to one home, the
   players' profiles and the voice's cache.
 """
 
@@ -42,7 +42,7 @@ class StrictModel(BaseModel):
 @dataclass(frozen=True)
 class Settings:
     games_dir: Path = CONTENT_DIR / "games"  # one folder per game; question banks beside it
-    avatars_dir: Path = Path("/data/avatars")  # the pictures players choose from (app/avatars.py)
+    avatars_dir: Path = CONTENT_DIR / "avatars"  # the pictures players choose from (app/avatars.py)
     cache_dir: Path = Path("/data/cache")  # the voice's WAV files
     profiles_file: Path = Path("/data/profiles.yaml")  # the players' profiles (app/profiles.py)
     # The voice model (app/voice.py); the Docker image brings it. Optional.

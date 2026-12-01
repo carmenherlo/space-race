@@ -69,7 +69,7 @@ async function init() {
     return;
   }
   if (avatars.length === 0) {
-    showStatus("No hay avatares (se ponen en data/avatars).");
+    showStatus("No hay avatares (se ponen en content/avatars).");
     return;
   }
   const profiles = await loadProfiles();
