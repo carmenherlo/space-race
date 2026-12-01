@@ -359,7 +359,7 @@ questions:
     topic: animals
 
   # ---------- kids_medium (50) ----------
-  - emoji: "🐋"
+  - emoji: "📏"
     text: "¿Cuál es el animal más grande del mundo?"
     answer: "La ballena azul"
     wrong: ["El elefante", "La jirafa", "El tiburón blanco"]
@@ -379,7 +379,7 @@ questions:
     wrong: ["En araña", "En caracol", "En abeja"]
     level: kids_medium
     topic: animals
-  - emoji: "🦇"
+  - emoji: "🙃"
     text: "¿Qué animal duerme colgado boca abajo?"
     answer: "El murciélago"
     wrong: ["El búho", "El mono", "El loro"]
@@ -391,7 +391,7 @@ questions:
     wrong: ["Pollito", "Cachorro", "Potro"]
     level: kids_medium
     topic: animals
-  - emoji: "🐪"
+  - emoji: "🏜️"
     text: "¿Qué animal del desierto tiene joroba?"
     answer: "El camello"
     wrong: ["El caballo", "La vaca", "El burro"]
@@ -417,7 +417,7 @@ questions:
     wrong: ["El nido", "La madriguera", "El establo"]
     level: kids_medium
     topic: animals
-  - emoji: "🐆"
+  - emoji: "💨"
     text: "¿Cuál es el animal de tierra más rápido?"
     answer: "El guepardo"
     wrong: ["El león", "El caballo", "El conejo"]
@@ -429,7 +429,7 @@ questions:
     wrong: ["Un planeta", "Una luna", "Un cometa"]
     level: kids_medium
     topic: science
-  - emoji: "🪐"
+  - emoji: "💍"
     text: "¿Qué planeta tiene unos anillos muy famosos?"
     answer: "Saturno"
     wrong: ["Marte", "La Tierra", "Mercurio"]
@@ -441,13 +441,13 @@ questions:
     wrong: ["Venus", "Júpiter", "Neptuno"]
     level: kids_medium
     topic: science
-  - emoji: "🧊"
+  - emoji: "❄️"
     text: "¿En qué se convierte el agua cuando se congela?"
     answer: "En hielo"
     wrong: ["En vapor", "En arena", "En leche"]
     level: kids_medium
     topic: science
-  - emoji: "❤️"
+  - emoji: "🩸"
     text: "¿Qué parte del cuerpo mueve la sangre?"
     answer: "El corazón"
     wrong: ["El estómago", "Los pulmones", "El cerebro"]
@@ -508,13 +508,13 @@ questions:
     wrong: ["Londres", "Roma", "Madrid"]
     level: kids_medium
     topic: geography
-  - emoji: "🏜️"
+  - emoji: "🗺️"
     text: "¿Cómo se llama un lugar con mucha arena y casi sin lluvia?"
     answer: "Desierto"
     wrong: ["Selva", "Glaciar", "Pantano"]
     level: kids_medium
     topic: geography
-  - emoji: "🌋"
+  - emoji: "🔥"
     text: "¿Cómo se llama la montaña que puede echar lava?"
     answer: "Volcán"
     wrong: ["Iceberg", "Duna", "Colina"]
@@ -526,7 +526,7 @@ questions:
     wrong: ["Por el oeste", "Por el norte", "Por el sur"]
     level: kids_medium
     topic: geography
-  - emoji: "🏝️"
+  - emoji: "🗺️"
     text: "¿Cómo se llama un trozo de tierra rodeado de agua?"
     answer: "Isla"
     wrong: ["Montaña", "Río", "Valle"]
@@ -544,7 +544,7 @@ questions:
     wrong: ["Europa", "Asia", "América"]
     level: kids_medium
     topic: geography
-  - emoji: "🦖"
+  - emoji: "⏳"
     text: "¿Quiénes vivieron hace muchísimo tiempo, antes que las personas?"
     answer: "Los dinosaurios"
     wrong: ["Los robots", "Los astronautas", "Los piratas"]
@@ -569,7 +569,7 @@ questions:
     note: "Fue en 1969. Yuri Gagarin fue el primero en ir al espacio."
     level: kids_medium
     topic: history
-  - emoji: "🛡️"
+  - emoji: "⚔️"
     text: "¿Qué llevaban los caballeros para protegerse en las batallas?"
     answer: "Una armadura"
     wrong: ["Un bañador", "Un pijama", "Un chubasquero"]
@@ -593,13 +593,13 @@ questions:
     wrong: ["Para nadar", "Para guardar coches", "Para ver películas"]
     level: kids_medium
     topic: history
-  - emoji: "🔥"
+  - emoji: "🍖"
     text: "¿Qué aprendieron a hacer las personas de la Prehistoria para calentarse y cocinar?"
     answer: "Fuego"
     wrong: ["Televisión", "Electricidad", "Chocolate"]
     level: kids_medium
     topic: history
-  - emoji: "🚂"
+  - emoji: "🕰️"
     text: "¿Cuál de estos inventos es el más antiguo?"
     answer: "El tren de vapor"
     wrong: ["El avión", "El móvil", "El ordenador"]
@@ -618,7 +618,7 @@ questions:
     note: "Do, re, mi, fa, sol, la y si."
     level: kids_medium
     topic: art
-  - emoji: "🐺"
+  - emoji: "🌲"
     text: "En el cuento, ¿a quién se encuentra Caperucita Roja en el bosque?"
     answer: "Al lobo"
     wrong: ["Al dragón", "A la bruja", "Al gigante"]
@@ -630,19 +630,19 @@ questions:
     wrong: ["De paja", "De madera", "De papel"]
     level: kids_medium
     topic: art
-  - emoji: "👠"
+  - emoji: "🕛"
     text: "¿Qué pierde Cenicienta al salir corriendo del baile?"
     answer: "Un zapato de cristal"
     wrong: ["Un guante", "Su corona", "Un pendiente"]
     level: kids_medium
     topic: art
-  - emoji: "🥁"
+  - emoji: "🎶"
     text: "¿Cuál de estos instrumentos se toca dando golpes?"
     answer: "El tambor"
     wrong: ["La flauta", "El violín", "La trompeta"]
     level: kids_medium
     topic: art
-  - emoji: "🖌️"
+  - emoji: "👨‍🎨"
     text: "¿Con qué pinta un pintor?"
     answer: "Con un pincel"
     wrong: ["Con un tenedor", "Con una cuchara", "Con un peine"]
@@ -693,13 +693,13 @@ questions:
     wrong: ["Carnívoros", "Omnívoros", "Insectívoros"]
     level: kids_hard
     topic: animals
-  - emoji: "🐊"
+  - emoji: "🔍"
     text: "¿Cuál de estos animales es un reptil?"
     answer: "El cocodrilo"
     wrong: ["La rana", "El delfín", "El pingüino"]
     level: kids_hard
     topic: animals
-  - emoji: "🦉"
+  - emoji: "🔄"
     text: "¿Qué animal puede girar la cabeza casi del todo hacia atrás?"
     answer: "El búho"
     wrong: ["El perro", "El caballo", "El gato"]
@@ -761,7 +761,7 @@ questions:
     note: "Está en el muslo."
     level: kids_hard
     topic: science
-  - emoji: "🫁"
+  - emoji: "🌬️"
     text: "¿Con qué órganos respiramos?"
     answer: "Los pulmones"
     wrong: ["Los riñones", "El hígado", "El estómago"]
@@ -882,7 +882,7 @@ questions:
     note: "La Pinta, la Niña y la Santa María."
     level: kids_hard
     topic: history
-  - emoji: "📖"
+  - emoji: "💡"
     text: "¿Qué inventó Gutenberg hacia 1450?"
     answer: "La imprenta"
     wrong: ["El teléfono", "La rueda", "El reloj"]
@@ -901,7 +901,7 @@ questions:
     wrong: ["En Esparta", "En Troya", "En Creta"]
     level: kids_hard
     topic: history
-  - emoji: "🐴"
+  - emoji: "⚔️"
     text: "Según la leyenda, ¿cómo entraron los griegos en Troya?"
     answer: "Escondidos en un caballo de madera"
     wrong: ["Por un túnel", "Volando", "Nadando por un río"]
@@ -914,7 +914,7 @@ questions:
     note: "Isabel de Castilla y Fernando de Aragón."
     level: kids_hard
     topic: history
-  - emoji: "🧱"
+  - emoji: "🇨🇳"
     text: "¿Qué construyeron los chinos para protegerse de los invasores?"
     answer: "La Gran Muralla"
     wrong: ["La torre Eiffel", "El Coliseo", "Las pirámides"]
@@ -950,7 +950,7 @@ questions:
     wrong: ["Mozart", "Vivaldi", "Bach"]
     level: kids_hard
     topic: art
-  - emoji: "🎻"
+  - emoji: "🎶"
     text: "¿Cuál de estos instrumentos es de cuerda?"
     answer: "El violín"
     wrong: ["La flauta", "La trompeta", "El tambor"]
@@ -1728,13 +1728,13 @@ questions:
     wrong: ["La canela", "El cardamomo", "La vainilla"]
     level: medium
     topic: general
-  - emoji: "🎈"
+  - emoji: "🌡️"
     text: "¿Qué elemento químico tiene el punto de ebullición más bajo?"
     answer: "El helio"
     wrong: ["El hidrógeno", "El neón", "El nitrógeno"]
     level: medium
     topic: science
-  - emoji: "🦴"
+  - emoji: "🩺"
     text: "¿A qué parte del cuerpo afecta la osteoporosis?"
     answer: "A los huesos"
     wrong: ["A la piel", "Al cerebro", "Al corazón"]
@@ -1746,7 +1746,7 @@ questions:
     wrong: ["No ver bien de cerca", "Ver doble", "Ver borroso por una nube en el ojo"]
     level: medium
     topic: science
-  - emoji: "🐞"
+  - emoji: "🔬"
     text: "¿Qué estudia la entomología?"
     answer: "Los insectos"
     wrong: ["Las personas", "El cerebro", "Los peces"]
@@ -1917,7 +1917,7 @@ questions:
     wrong: ["Matisse", "Modigliani", "Munch"]
     level: medium
     topic: art
-  - emoji: "🥫"
+  - emoji: "🏭"
     text: "¿El estudio de qué artista se llamaba \"La Fábrica\" (The Factory)?"
     answer: "Andy Warhol"
     wrong: ["Roy Lichtenstein", "David Hockney", "Peter Blake"]
@@ -1953,7 +1953,7 @@ questions:
     wrong: ["El león marino japonés", "El tigre de Tasmania", "La gacela saudí"]
     level: medium
     topic: animals
-  - emoji: "🐡"
+  - emoji: "🍣"
     text: "El fugu, un plato japonés, se hace con… ¿qué pez?"
     answer: "El pez globo"
     wrong: ["La lubina", "El salmón", "La caballa"]
@@ -2004,7 +2004,7 @@ questions:
     note: "La empezó con 18 años."
     level: medium
     topic: art
-  - emoji: "🐋"
+  - emoji: "📖"
     text: "¿Qué novela empieza con \"Llamadme Ismael\"?"
     answer: "Moby Dick"
     wrong: ["La isla del tesoro", "Robinson Crusoe", "Veinte mil leguas de viaje submarino"]
@@ -2065,14 +2065,14 @@ questions:
     wrong: ["Brasil", "Madagascar", "Indonesia"]
     level: medium
     topic: animals
-  - emoji: "🦊"
+  - emoji: "🧪"
     text: "¿Qué animal se domesticó en un experimento ruso que empezó en 1959?"
     answer: "El zorro"
     wrong: ["El lobo", "El oso", "El reno"]
     note: "En pocas generaciones se volvieron mansos como perros."
     level: medium
     topic: animals
-  - emoji: "🦅"
+  - emoji: "💨"
     text: "¿Cuál es el animal más rápido del mundo?"
     answer: "El halcón peregrino"
     wrong: ["El guepardo", "El pez vela", "El águila real"]
@@ -2091,7 +2091,7 @@ questions:
     wrong: ["El hipopótamo", "La morsa", "El narval"]
     level: medium
     topic: animals
-  - emoji: "🐯"
+  - emoji: "🇮🇳"
     text: "¿Cuál es el animal nacional de la India?"
     answer: "El tigre"
     wrong: ["El elefante", "El león", "El pavo real"]
@@ -2139,7 +2139,7 @@ questions:
     wrong: ["1689", "1815", "1848"]
     level: medium
     topic: history
-  - emoji: "🐕"
+  - emoji: "🛰️"
     text: "¿Quién fue el primer mamífero que dio vueltas a la Tierra en órbita?"
     answer: "La perra Laika"
     wrong: ["El mono Albert", "Yuri Gagarin", "La gata Félicette"]
@@ -2252,7 +2252,7 @@ questions:
     note: "Tres versos de 5, 7 y 5."
     level: medium
     topic: general
-  - emoji: "🛑"
+  - emoji: "🚦"
     text: "¿Qué forma tienen las señales de stop?"
     answer: "Octógono"
     wrong: ["Hexágono", "Círculo", "Triángulo"]
@@ -2278,7 +2278,7 @@ questions:
     topic: geography
 
   # ---------- hard (100) ----------
-  - emoji: "💛"
+  - emoji: "🎨"
     text: "La xantofobia es el miedo a… ¿qué color?"
     answer: "Al amarillo"
     wrong: ["Al azul", "Al rojo", "Al verde"]
@@ -2296,7 +2296,7 @@ questions:
     wrong: ["Papúa Nueva Guinea", "Etiopía", "China"]
     level: hard
     topic: general
-  - emoji: "🌑"
+  - emoji: "😨"
     text: "La esciofobia es el miedo a…"
     answer: "Las sombras"
     wrong: ["Comer", "Las luces fuertes", "Viajar"]
@@ -2309,7 +2309,7 @@ questions:
     note: "La dijo Julio César tras una victoria muy rápida."
     level: hard
     topic: history
-  - emoji: "☁️"
+  - emoji: "🤔"
     text: "¿Qué es la nefelococigia?"
     answer: "Buscar formas en las nubes"
     wrong: ["Dormir con los ojos abiertos", "Romper cristales con la voz", "Nadar en agua helada"]
@@ -2358,7 +2358,7 @@ questions:
     wrong: ["Hyacinthoides italica", "Amaranthus retroflexus", "Amblyomma americanum"]
     level: hard
     topic: science
-  - emoji: "🤡"
+  - emoji: "😱"
     text: "La coulrofobia es el miedo a…"
     answer: "Los payasos"
     wrong: ["Los cementerios", "Las agujas", "Los túneles"]
@@ -2402,7 +2402,7 @@ questions:
     note: "Por Alessandro Volta, inventor de la pila."
     level: hard
     topic: science
-  - emoji: "🍓"
+  - emoji: "🌿"
     text: "Para la botánica, ¿cuál de estas frutas NO es una baya?"
     answer: "La fresa"
     wrong: ["El arándano", "El plátano", "La uva"]
@@ -2420,7 +2420,7 @@ questions:
     wrong: ["Hanói", "Dar es-Salam", "Angkor Wat"]
     level: hard
     topic: geography
-  - emoji: "⛵"
+  - emoji: "🗺️"
     text: "¿Qué tiene de especial el lago Titicaca?"
     answer: "Es el lago navegable más alto del mundo"
     wrong: ["Es el lago más largo del mundo", "Es el lago más profundo del mundo", "Está helado todo el año"]
@@ -2510,7 +2510,7 @@ questions:
     wrong: ["Constantino IV", "Arcadio", "Teodosio el Grande"]
     level: hard
     topic: history
-  - emoji: "🏝️"
+  - emoji: "👶"
     text: "¿Dónde nació Napoleón Bonaparte?"
     answer: "En Córcega"
     wrong: ["En Normandía", "En Bretaña", "En París"]
@@ -2528,7 +2528,7 @@ questions:
     wrong: ["Marruecos", "Siria", "Egipto"]
     level: hard
     topic: history
-  - emoji: "🪟"
+  - emoji: "🏰"
     text: "La revuelta de Bohemia (1618) empezó cuando los protestantes de Praga… ¿qué hicieron con los regentes católicos?"
     answer: "Los tiraron por una ventana"
     wrong: ["Insultaron a sus madres", "Los encerraron en el cepo", "Los ahorcaron"]
@@ -2565,7 +2565,7 @@ questions:
     wrong: ["Romanticismo", "Neoclasicismo", "Impresionismo"]
     level: hard
     topic: art
-  - emoji: "🧊"
+  - emoji: "🎨"
     text: "¿Qué movimiento artístico fundó Picasso, junto con Braque?"
     answer: "El cubismo"
     wrong: ["El futurismo", "El expresionismo", "El impresionismo"]
@@ -2577,7 +2577,7 @@ questions:
     wrong: ["La avispa de mar", "La medusa irukandji", "La ortiga de mar"]
     level: hard
     topic: animals
-  - emoji: "🐸"
+  - emoji: "🏔️"
     text: "¿Qué animal es el \"pollo de montaña\"?"
     answer: "Una rana"
     wrong: ["Un pollo", "Un caballo", "Una mosca"]
@@ -2596,7 +2596,7 @@ questions:
     note: "El macho es el negro, con el pico amarillo."
     level: hard
     topic: animals
-  - emoji: "🌊"
+  - emoji: "🔍"
     text: "¿Dónde vive un animal abisopelágico?"
     answer: "En las profundidades del océano"
     wrong: ["En la copa de los árboles", "En cuevas", "En el desierto"]
@@ -2660,7 +2660,7 @@ questions:
     wrong: ["16", "20", "32"]
     level: hard
     topic: animals
-  - emoji: "🌰"
+  - emoji: "🍽️"
     text: "¿Qué come un animal \"nucívoro\"?"
     answer: "Frutos secos"
     wrong: ["Insectos", "Peces", "Hojas"]
@@ -2741,7 +2741,7 @@ questions:
     wrong: ["Confucio", "Lao Tse", "Mencio"]
     level: hard
     topic: history
-  - emoji: "🌀"
+  - emoji: "🇯🇵"
     text: "¿Qué frenó las invasiones mongolas de Japón, en el siglo XIII?"
     answer: "Los tifones"
     wrong: ["Una muralla", "La peste", "Un tratado de paz"]
@@ -2809,7 +2809,7 @@ questions:
     wrong: ["3", "11", "20"]
     level: hard
     topic: general
-  - emoji: "🇧🇷"
+  - emoji: "🇯🇵"
     text: "Sin contar Japón, ¿qué país tiene más gente de origen japonés?"
     answer: "Brasil"
     wrong: ["Estados Unidos", "Perú", "China"]
@@ -2845,7 +2845,7 @@ questions:
     wrong: ["Cada año", "Cada 2 años", "Cada 10 años"]
     level: hard
     topic: general
-  - emoji: "🏍️"
+  - emoji: "🚗"
     text: "¿Cuál de estas marcas NO fabrica coches?"
     answer: "Ducati"
     wrong: ["Seat", "Škoda", "Lancia"]
