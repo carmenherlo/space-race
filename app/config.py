@@ -47,6 +47,8 @@ class Settings:
     profiles_file: Path = Path("/data/profiles.yaml")  # the players' profiles (app/profiles.py)
     # The voice model (app/voice.py); the Docker image brings it. Optional.
     voice_model: Path = Path("/opt/voices/es_ES-sharvard-medium.onnx")
+    # The password of the "Desarrollo" area (app/dev.py). None: the area stays closed.
+    dev_password: str | None = None
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -57,4 +59,5 @@ class Settings:
             cache_dir=Path(os.environ.get("SPACE_RACE_CACHE", default.cache_dir)),
             profiles_file=Path(os.environ.get("SPACE_RACE_PROFILES", default.profiles_file)),
             voice_model=Path(os.environ.get("SPACE_RACE_VOICE_MODEL", default.voice_model)),
+            dev_password=os.environ.get("SPACE_RACE_DEV_PASSWORD") or None,
         )

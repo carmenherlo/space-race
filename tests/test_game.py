@@ -239,9 +239,11 @@ def test_a_broken_game_is_reported_and_the_others_still_work(tmp_path: Path) -> 
 def test_api_lists_the_games(client: TestClient) -> None:
     assert client.get("/api/games").json() == [
         {"id": "space-race", "title": "Space Race",
-         "image_url": "games-pack/space-race/board.webp", "available": True},
+         "image_url": "games-pack/space-race/board.webp", "available": True,
+         "modes": ["race", "questions"]},
         {"id": "space-race-expanded", "title": "Space Race Expanded",
-         "image_url": "games-pack/space-race-expanded/board.webp", "available": True},
+         "image_url": "games-pack/space-race-expanded/board.webp", "available": True,
+         "modes": ["race", "questions"]},
     ]
 
 
@@ -277,7 +279,7 @@ def test_a_broken_game_is_listed_as_not_available(tmp_path: Path, client_for: Cl
     (games_dir / "broken" / GAME_FILE).write_text("questions: []\n", encoding="utf-8")
     with client_for(games_dir) as client:
         assert client.get("/api/games").json() == [
-            {"id": "broken", "title": "broken", "image_url": None, "available": False}
+            {"id": "broken", "title": "broken", "image_url": None, "available": False, "modes": []}
         ]
         response = client.get("/api/games/broken")
         assert response.status_code == 503

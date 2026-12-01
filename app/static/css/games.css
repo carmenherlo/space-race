@@ -1,13 +1,81 @@
-/* The games page (games.html). Uses the tokens and the line icon of base.css. */
+/* The games page (games.html), the menu. Uses the tokens and the line icon of base.css.
+   No aspect-ratio, :has() or inset (older tablets, see base.css). */
 
 body.games {
+  position: relative;
   min-height: var(--screen-h);
-  background: #0b1026; /* deep space, like the game */
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #26306e 0%, #0b1026 55%, #05071a 100%) fixed;
   color: #ffffff;
 }
 
+/* ---------- The sky: two layers of stars that drift, and a planet ---------- */
+.games__sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.games__stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%; /* twice as tall, so it can drift down and loop */
+  background-repeat: repeat;
+}
+
+.games__stars--far {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #cfd8ff, transparent),
+    radial-gradient(1px 1px at 160px 60px, #ffffff, transparent),
+    radial-gradient(1px 1px at 230px 170px, #ffe9b0, transparent),
+    radial-gradient(1px 1px at 50px 200px, #ffffff, transparent);
+  background-size: 250px 250px;
+  opacity: 0.6;
+  animation: games-drift 120s linear infinite;
+}
+
+.games__stars--near {
+  background-image:
+    radial-gradient(2px 2px at 40px 80px, #ffffff, transparent),
+    radial-gradient(2px 2px at 260px 20px, #bfe3ff, transparent),
+    radial-gradient(2px 2px at 150px 300px, #ffffff, transparent),
+    radial-gradient(2px 2px at 330px 220px, #ffd6f0, transparent);
+  background-size: 400px 400px;
+  animation: games-drift 60s linear infinite, games-twinkle 4s ease-in-out infinite alternate;
+}
+
+.games__planet {
+  position: absolute;
+  right: -8rem;
+  bottom: -8rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #8f7bff 0%, #4b3bb5 45%, #1b1450 100%);
+  box-shadow: 0 0 80px 10px rgb(143 123 255 / 35%);
+  opacity: 0.55;
+}
+
+@keyframes games-drift {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes games-twinkle {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
 .games__main {
-  padding: var(--space-l) var(--space-m);
+  position: relative; /* above the sky */
+  padding: var(--space-l) var(--space-m) calc(var(--space-l) * 2);
 }
 
 /* The full-screen button, top right, like in the game (its icon: fullscreen.css). */
@@ -15,6 +83,7 @@ body.games {
   position: fixed;
   top: var(--space-s);
   right: var(--space-s);
+  z-index: 2;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -28,13 +97,58 @@ body.games {
   color: #1e2a5a;
 }
 
-.games__title {
-  margin: 0 0 var(--space-l);
-  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+/* ---------- Title ---------- */
+.games__header {
+  margin-bottom: var(--space-l);
   text-align: center;
 }
 
-/* The games side by side, as many as fit; a board picture is 16:9. */
+.games__rocket {
+  display: inline-block;
+  font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+  animation: games-float 3s ease-in-out infinite;
+}
+
+@keyframes games-float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+.games__title {
+  margin: 0;
+  background: linear-gradient(90deg, #ffd60a, #ff7b54, #ff4fa3, #7b8cff, #ffd60a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.6rem, 1.5rem + 5vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  filter: drop-shadow(0 4px 18px rgb(255 120 90 / 45%));
+  animation: games-shine 6s linear infinite;
+}
+
+@keyframes games-shine {
+  to { background-position: 200% center; }
+}
+
+.games__tagline {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  opacity: 0.85;
+}
+
+.games__subtitle {
+  margin: var(--space-l) 0 var(--space-m);
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* ---------- The games side by side, as many as fit; a board picture is 16:9 ---------- */
 .games__list {
   display: flex;
   flex-wrap: wrap;
@@ -48,15 +162,27 @@ body.games {
 .game-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
-  width: min(88vw, 26rem);
-  padding: var(--space-s);
-  border-radius: 1.4rem;
-  background: rgb(255 255 255 / 10%);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+  width: min(88vw, 28rem);
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-radius: 1.6rem;
+  background: linear-gradient(160deg, rgb(255 255 255 / 14%), rgb(255 255 255 / 4%));
+  box-shadow: 0 10px 30px rgb(0 0 0 / 45%);
   color: inherit;
   text-align: center;
   text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.game-card:not([aria-disabled="true"]):hover,
+.game-card:not([aria-disabled="true"]):focus-visible {
+  border-color: #ffd60a;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 50%), 0 0 30px rgb(255 214 10 / 45%);
+  transform: translateY(-6px) scale(1.02);
+}
+
+.game-card:not([aria-disabled="true"]):active {
+  transform: scale(0.98);
 }
 
 .game-card[aria-disabled="true"] {
@@ -68,9 +194,8 @@ body.games {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: calc(min(88vw, 26rem) * 9 / 16); /* 16:9 without aspect-ratio */
+  height: calc(min(88vw, 28rem) * 9 / 16); /* 16:9 without aspect-ratio */
   overflow: hidden;
-  border-radius: 1rem;
   background: #1e2a5a;
   font-size: 4rem;
 }
@@ -79,11 +204,54 @@ body.games {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.game-card:not([aria-disabled="true"]):hover .game-card__picture img {
+  transform: scale(1.06);
+}
+
+.game-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m);
 }
 
 .game-card__title {
-  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
-  font-weight: 800;
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem);
+  font-weight: 900;
+}
+
+/* The game's modes, as small labels. */
+.game-card__modes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.game-card__mode {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.game-card__play {
+  margin-top: 0.3rem;
+  padding: 0.55rem 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd60a, #ff9f1c);
+  box-shadow: 0 4px 14px rgb(255 159 28 / 45%);
+  color: #1e1a3a;
+  font-weight: 900;
+}
+
+.game-card[aria-disabled="true"] .game-card__play {
+  display: none;
 }
 
 .game-card__problem {
@@ -91,12 +259,143 @@ body.games {
   font-weight: 700;
 }
 
-/* Test pages, under the games: a quieter list of links. */
-.games__subtitle {
-  margin: calc(var(--space-l) * 2) 0 var(--space-m);
-  font-size: 1.3rem;
+/* ---------- Players and questions: two big tiles ---------- */
+.games__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-m);
+  margin-top: calc(var(--space-l) * 1.5);
+}
+
+.games__tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  width: min(88vw, 20rem);
+  min-height: var(--touch-min);
+  padding: var(--space-m);
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-radius: 1.4rem;
+  background: rgb(255 255 255 / 8%);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.games__tile:hover,
+.games__tile:focus-visible {
+  background: rgb(255 255 255 / 16%);
+  transform: translateY(-3px);
+}
+
+.games__tile-icon {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b8cff, #ff4fa3);
+  font-size: 1.6rem;
+}
+
+.games__tile-text {
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  text-align: left;
+}
+
+.games__tile-text small {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* ---------- "Desarrollo": a quiet button, its password box and its page ---------- */
+.games__dev {
+  display: block;
+  margin: calc(var(--space-l) * 2) auto 0;
+  padding: 0.5rem 1.2rem;
+  border: 1px dashed rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8em;
+  opacity: 0.45;
+}
+
+.games__dev:hover,
+.games__dev:focus-visible {
+  opacity: 0.9;
+}
+
+.games__login {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: rgb(5 7 26 / 75%);
+}
+
+.games__login-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: min(90vw, 24rem);
+  padding: var(--space-l);
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-radius: 1.6rem;
+  background: #1a2150;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 60%);
   text-align: center;
-  opacity: 0.8;
+}
+
+.games__login-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.games__login-input {
+  min-height: var(--touch-min);
+  padding: 0.5rem 1rem;
+  border: 2px solid rgb(255 255 255 / 25%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 10%);
+  color: inherit;
+  font: inherit;
+}
+
+.games__login-error {
+  margin: 0;
+  color: #ffb4b4;
+  font-weight: 700;
+}
+
+.games__login-buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-s);
+}
+
+.games__login-buttons button {
+  border: 0;
+  font: inherit;
+}
+
+.games__login-cancel {
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  color: inherit;
+  font-weight: 700;
 }
 
 .games__tests {
@@ -125,4 +424,26 @@ body.games {
 .games__test small {
   font-weight: 400;
   opacity: 0.75;
+}
+
+.games__dev-bar {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-m);
+  margin-top: calc(var(--space-l) * 2);
+}
+
+.games__tile--small {
+  width: auto;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .games__stars,
+  .games__rocket,
+  .games__title {
+    animation: none;
+  }
 }

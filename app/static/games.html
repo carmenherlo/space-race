@@ -11,6 +11,13 @@
   <script type="module" src="js/games.js"></script>
 </head>
 <body class="games">
+  <!-- Moving stars behind everything (css/games.css). -->
+  <div class="games__sky" aria-hidden="true">
+    <span class="games__stars games__stars--far"></span>
+    <span class="games__stars games__stars--near"></span>
+    <span class="games__planet"></span>
+  </div>
+
   <p class="status" id="status" role="status" hidden></p>
 
   <!-- Full screen: a tap fills the screen, another leaves it (js/fullscreen.js). -->
@@ -18,40 +25,56 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="game-fullscreen__enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="game-fullscreen__exit" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
   </button>
 
-  <!-- Every board game in content/games (one folder each): a tap opens it in game.html. -->
   <main class="games__main">
-    <h1 class="games__title">🚀 SPACE RACE</h1>
+    <header class="games__header">
+      <span class="games__rocket" aria-hidden="true">🚀</span>
+      <h1 class="games__title">SPACE RACE</h1>
+      <p class="games__tagline">¡La carrera hacia la Luna!</p>
+    </header>
+
+    <!-- Every board game in content/games (one folder each): a tap opens it in game.html. -->
+    <h2 class="games__subtitle">Elige tablero</h2>
     <ul class="games__list" id="games"></ul>
 
-    <!-- Each avatar's name and level (the profiles), the same on every device. -->
-    <h2 class="games__subtitle">👤 Jugadores</h2>
-    <ul class="games__tests">
-      <li><a class="games__test" href="profiles.html">👤 Perfiles <small>nombre y nivel de cada avatar</small></a></li>
-    </ul>
+    <!-- The players' profiles and the questions of "Sabelotodo". -->
+    <nav class="games__more" aria-label="Más">
+      <a class="games__tile" href="profiles.html">
+        <span class="games__tile-icon" aria-hidden="true">👤</span>
+        <span class="games__tile-text">Jugadores <small>nombre y nivel de cada avatar</small></span>
+      </a>
+      <a class="games__tile" href="questions.html">
+        <span class="games__tile-icon" aria-hidden="true">🧠</span>
+        <span class="games__tile-text">Preguntas <small>por nivel y tema</small></span>
+      </a>
+    </nav>
 
-    <!-- The questions of "Sabelotodo", to read them by level and topic. -->
-    <h2 class="games__subtitle">🧠 Preguntas</h2>
-    <ul class="games__tests">
-      <li><a class="games__test" href="questions.html">📋 Todas las preguntas <small>por nivel y tema</small></a></li>
-    </ul>
-
-    <!-- Test pages (pruebas/): ideas to try out before they go into a game. -->
-    <h2 class="games__subtitle">🧪 Pruebas</h2>
-    <ul class="games__tests">
-      <li><a class="games__test" href="pruebas/galaxia.html">🌌 La última galaxia <small>minijuegos para ir a la Luna</small></a></li>
-      <li><a class="games__test" href="pruebas/celebracion.html">🎉 Celebración <small>cuando alguien gana</small></a></li>
-      <li><a class="games__test" href="pruebas/dado.html">🎲 El dado y las luces <small>la tirada y las luces del tablero</small></a></li>
-      <li><a class="games__test" href="pruebas/casillas.html">✨ Efectos de las casillas <small>viajes, tormenta solar, estrella</small></a></li>
-      <li><a class="games__test" href="pruebas/cohete.html">🚀 El cohete de la salida <small>trae cada ficha a la salida</small></a></li>
-    </ul>
+    <!-- The test pages (pruebas/), only with the password (app/dev.py). -->
+    <button class="games__dev" id="dev" type="button">🛠️ Desarrollo</button>
   </main>
+
+  <!-- The password of the "Desarrollo" area (js/games.js). -->
+  <div class="games__login" id="dev-login" hidden>
+    <form class="games__login-box" id="dev-form">
+      <h2 class="games__login-title">🛠️ Desarrollo</h2>
+      <input class="games__login-input" id="dev-password" type="password" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" required>
+      <p class="games__login-error" id="dev-error" role="alert" hidden></p>
+      <div class="games__login-buttons">
+        <button class="games__login-cancel" id="dev-cancel" type="button">Cancelar</button>
+        <button class="game-card__play" type="submit">Entrar</button>
+      </div>
+    </form>
+  </div>
 
   <template id="game-template">
     <li>
       <a class="game-card">
         <span class="game-card__picture"></span>
-        <span class="game-card__title"></span>
-        <span class="game-card__problem" hidden>Tiene un error: revisa su game.yaml</span>
+        <span class="game-card__body">
+          <span class="game-card__title"></span>
+          <span class="game-card__modes"></span>
+          <span class="game-card__play">¡Jugar!</span>
+          <span class="game-card__problem" hidden>Tiene un error: revisa su game.yaml</span>
+        </span>
       </a>
     </li>
   </template>

@@ -12,8 +12,10 @@ from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, RedirectResponse
+from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 
+from app import dev
 from app.config import Settings
 from app.avatars import list_avatars
 from app.game import load_games
@@ -53,6 +55,39 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response.headers.setdefault("Cache-Control", "no-cache")
         return response
 
+    @app.middleware("http")
+    async def dev_area_needs_the_password(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        # The test pages (app/dev.py): without the cookie, back to the menu.
+        path = request.url.path
+        if (path == dev.AREA or path.startswith(dev.AREA + "/")) and not dev.is_open(
+            resolved.dev_password, request.cookies.get(dev.COOKIE)
+        ):
+            menu = "../games.html" if path.startswith(dev.AREA + "/") else "games.html"  # relative: works under a sub-path
+            return RedirectResponse(menu, status_code=303)
+        return await call_next(request)
+
+    @app.get("/api/dev")
+    def dev_status(request: Request) -> dict[str, bool]:
+        """Whether this browser may open the "Desarrollo" area."""
+        return {"open": dev.is_open(resolved.dev_password, request.cookies.get(dev.COOKIE))}
+
+    @app.post("/api/dev/login", status_code=204)
+    def dev_login(login: DevLogin, response: Response) -> None:
+        if not resolved.dev_password:
+            raise HTTPException(status_code=503, detail="no password set (SPACE_RACE_DEV_PASSWORD)")
+        if not dev.password_ok(resolved.dev_password, login.password):
+            raise HTTPException(status_code=401, detail="wrong password")
+        response.set_cookie(
+            dev.COOKIE, dev.token_for(resolved.dev_password),
+            max_age=60 * 60 * 24 * 365, httponly=True, samesite="lax",
+        )
+
+    @app.post("/api/dev/logout", status_code=204)
+    def dev_logout(response: Response) -> None:
+        response.delete_cookie(dev.COOKIE)
+
     @app.get("/api/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
@@ -82,6 +117,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "title": game.pack.title if game.pack else game.id,
                 "image_url": games_url(f"{game.id}/{game.pack.image}") if game.pack and game.pack.image else None,
                 "available": game.available,
+                "modes": game.pack.playable_modes() if game.pack else [],
             }
             for game in request.app.state.games.games.values()
         ]
@@ -164,6 +200,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="frontend")
 
     return app
+
+
+class DevLogin(BaseModel):
+    password: str
 
 
 def games_url(file_name: str) -> str:

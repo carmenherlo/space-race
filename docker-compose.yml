@@ -6,6 +6,9 @@ services:
     image: space-race:local
     ports:
       - "8100:8000"
+    environment:
+      # The "Desarrollo" area's password, from .env (not in git); empty: the area stays closed.
+      - SPACE_RACE_DEV_PASSWORD=${SPACE_RACE_DEV_PASSWORD:-}
     volumes:
       - ./data:/data
     restart: unless-stopped

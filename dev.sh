@@ -20,6 +20,8 @@ case "${1:-}" in
 esac
 
 port=8101
+# Local secrets, such as SPACE_RACE_DEV_PASSWORD (the "Desarrollo" area): .env, not in git.
+if [ -f .env ]; then set -a; . ./.env; set +a; fi
 export SPACE_RACE_AVATARS=data/avatars
 export SPACE_RACE_PROFILES=data/profiles.yaml
 export SPACE_RACE_CACHE="${TMPDIR:-/tmp}/space-race-dev-cache"
